@@ -118,8 +118,11 @@ async def send_contact_emails(submission: ContactFormSubmission):
         )
         
         # Send both emails
-        sg.send(techv3_message)
-        sg.send(user_message)
+        response1 = sg.send(techv3_message)
+        logging.info(f"Email to Tech V3 sent - Status: {response1.status_code}")
+        
+        response2 = sg.send(user_message)
+        logging.info(f"Email to user sent - Status: {response2.status_code}")
         
         return True
     except Exception as e:
