@@ -1,0 +1,143 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "Tech V3",
+      "archetype": "The Modern Architect",
+      "tone": "Professional, Innovative, Reliable, Creative",
+      "theme_mode": "light",
+      "visual_style": "Soft Brutalist / Swiss Minimalist"
+    },
+    "typography": {
+      "headings": {
+        "family": "Manrope, sans-serif",
+        "weights": ["600", "800"],
+        "usage": "Use for all section titles, hero text, and card headings. Tight tracking (-0.02em).",
+        "cdn_url": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap"
+      },
+      "body": {
+        "family": "DM Sans, sans-serif",
+        "weights": ["400", "500"],
+        "usage": "Use for all paragraph text, navigation, and UI elements. Relaxed line-height.",
+        "cdn_url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap"
+      },
+      "mono": {
+        "family": "JetBrains Mono, monospace",
+        "usage": "Use for code snippets, technical specs, and decorative 'data' elements."
+      }
+    },
+    "colors": {
+      "palette": {
+        "background": "#FAFAFA",
+        "foreground": "#18181B",
+        "primary": "#18181B",
+        "primary_foreground": "#FFFFFF",
+        "secondary": "#F4F4F5",
+        "secondary_foreground": "#18181B",
+        "accent": "#4F46E5",
+        "accent_foreground": "#FFFFFF",
+        "muted": "#E4E4E7",
+        "muted_foreground": "#71717A",
+        "border": "#E4E4E7",
+        "creative_highlight": "#F59E0B"
+      },
+      "gradients": {
+        "hero_glow": "radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.15), transparent 70%)",
+        "card_hover": "linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0))"
+      },
+      "rules": [
+        "Never use pure black (#000000). Use #18181B.",
+        "Use the 'creative_highlight' (Amber) sparingly for borders or small icons to break monotony.",
+        "Ensure text contrast ratio is at least 4.5:1."
+      ]
+    },
+    "spacing": {
+      "scale": ["0", "1", "2", "4", "6", "8", "12", "16", "20", "24", "32", "40", "48", "64"],
+      "container_padding": "p-6 md:p-12 lg:p-24",
+      "section_gap": "gap-12 md:gap-24",
+      "grid_gap": "gap-6 md:gap-8"
+    },
+    "layout": {
+      "grid_system": "Bento Grid (Mode A: Tetris)",
+      "container_width": "max-w-7xl mx-auto",
+      "rules": [
+        "Avoid symmetry. Use offsets.",
+        "Use negative space generously (p-12+).",
+        "Mobile first: grid-cols-1 -> md:grid-cols-12."
+      ]
+    },
+    "components": {
+      "buttons": {
+        "style": "Sharp corners or small radius (rounded-md). No pill shapes for this brand.",
+        "hover": "translate-y-[-2px] shadow-lg transition-all duration-300"
+      },
+      "cards": {
+        "style": "Flat background (white or off-white), 1px border (border-border), subtle shadow-sm.",
+        "hover": "border-accent/50 shadow-md"
+      },
+      "inputs": {
+        "style": "bg-transparent border-b-2 border-border focus:border-primary rounded-none px-0"
+      }
+    },
+    "motion": {
+      "library": "framer-motion",
+      "default_transition": {
+        "duration": 0.4,
+        "ease": [0.22, 1, 0.36, 1]
+      },
+      "scroll_behavior": "smooth (Lenis recommended)",
+      "micro_interactions": "Hover states must have movement (scale, lift, or color shift)."
+    },
+    "assets": {
+      "icons": "lucide-react",
+      "images": {
+        "hero_bg": "Use a subtle abstract mesh or gradient. No stock photos in hero background.",
+        "team": "https://images.unsplash.com/photo-1762784574847-16c5100cd1ff?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "service_ai": "https://images.unsplash.com/photo-1675044794023-2c70962f4899?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "service_web": "https://images.unsplash.com/photo-1632893037506-aac33bf18107?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "service_cloud": "https://images.unsplash.com/photo-1633412802994-5c058f151b66?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "service_fullstack": "https://images.unsplash.com/photo-1710343320648-1aeffd9ccf80?crop=entropy&cs=srgb&fm=jpg&q=85"
+      }
+    }
+  },
+  "implementation_plan": {
+    "pages": [
+      {
+        "name": "Landing Page",
+        "path": "/",
+        "sections": ["Hero", "Services (Bento)", "About Teaser", "Contact CTA"],
+        "key_features": "Marquee for 'Tech V3' branding, Parallax scroll on images."
+      },
+      {
+        "name": "Services",
+        "path": "/services",
+        "sections": ["Service List", "Detailed Cards"],
+        "key_features": "Interactive hover states on service cards."
+      },
+      {
+        "name": "About Us",
+        "path": "/about",
+        "sections": ["Story", "Team Grid", "Values"],
+        "key_features": "Asymmetric layout for team photos."
+      },
+      {
+        "name": "Contact",
+        "path": "/contact",
+        "sections": ["Form", "Map/Info"],
+        "key_features": "Clean, single-column form. Validation with Sonner toasts."
+      }
+    ],
+    "tech_stack": {
+      "frontend": "React, Tailwind CSS, Framer Motion, Lucide React",
+      "backend": "FastAPI",
+      "database": "MongoDB"
+    }
+  },
+  "universal_guidelines": [
+    "Do not use gradients for text.",
+    "Avoid 'Inter' font for headings.",
+    "Use 'data-testid' for all interactive elements.",
+    "Ensure all images have alt text.",
+    "Mobile images must be max-h-[80vh].",
+    "Use 'sonner' for notifications."
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "timestamp": "2026-02-01T05:36:37.982931",
+  "summary": {
+    "tests_run": 4,
+    "tests_passed": 4,
+    "success_rate": 100.0
+  },
+  "test_results": [
+    {
+      "test_name": "API Root",
+      "method": "GET",
+      "endpoint": "",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "message": "Tech V3 API"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Contact Form Submission",
+      "method": "POST",
+      "endpoint": "contact",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "status": "success",
+        "message": "Thank you for contacting us! We'll get back to you soon.",
+        "id": "fd7136f8-d9b2-418e-9a36-94b74204f500"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Contact Submissions",
+      "method": "GET",
+      "endpoint": "contact",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": [
+        {
+          "id": "cdc928f6-cc01-4940-9953-277ed36835b7",
+          "name": "Test User",
+          "email": "test@example.com",
+          "phone": "+1234567890",
+          "company": "Test Company",
+          "service": "Website Development",
+          "message": "This is a test message to verify the contact form is working properly.",
+          "timestamp": "2026-02-01T05:35:14.058768Z"
+        },
+        {
+          "id": "fd7136f8-d9b2-418e-9a36-94b74204f500",
+          "name": "Test User",
+          "email": "test@example.com",
+          "phone": "+1234567890",
+          "company": "Test Company",
+          "service": "Website Development",
+          "message": "This is a test message for Tech V3 contact form.",
+          "timestamp": "2026-02-01T05:36:37.370194Z"
+        }
+      ],
+      "error": null
+    },
+    {
+      "test_name": "Invalid Contact Form Data",
+      "method": "POST",
+      "endpoint": "contact",
+      "expected_status": 422,
+      "actual_status": 422,
+      "success": true,
+      "response_data": {
+        "detail": [
+          {
+            "type": "value_error",
+            "loc": [
+              "body",
+              "email"
+            ],
+            "msg": "value is not a valid email address: An email address must have an @-sign.",
+            "input": "invalid-email",
+            "ctx": {
+              "reason": "An email address must have an @-sign."
+            }
+          }
+        ]
+      },
+      "error": null
+    }
+  ]
+}

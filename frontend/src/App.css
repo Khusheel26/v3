@@ -1,0 +1,23 @@
+/* App.css - Additional styles for Tech V3 */
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background-color: #4F46E5;
+  color: #FFFFFF;
+}
+
+::-moz-selection {
+  background-color: #4F46E5;
+  color: #FFFFFF;
+}
