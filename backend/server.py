@@ -62,6 +62,8 @@ async def send_contact_emails(submission: ContactFormSubmission):
         sender_email = os.environ.get('SENDER_EMAIL')
         techv3_email = os.environ.get('TECHV3_EMAIL')
         
+        logging.info(f"Attempting to send emails - From: {sender_email}, To Tech V3: {techv3_email}, To User: {submission.email}")
+        
         # Email to Tech V3
         techv3_content = f"""
         <html>
