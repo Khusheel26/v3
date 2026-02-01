@@ -109,3 +109,7 @@ android-sdk/ -e
 # Explicitly ignore environment files
 backend/.env
 frontend/.env
+-e 
+# Environment files
+*.env
+*.env.*
